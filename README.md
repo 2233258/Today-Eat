@@ -4,7 +4,7 @@
 ## 体验入口
 | 入口 | 链接 | 说明 |
 |---|---|---|
-| 🚀 产品在线体验 | [[https://tcm-food-guide-2rszisk9n66.qoder.zone/](https://tcm-food-guide-2rszisk9n66.qoder.zone/) ](http://121.40.244.132:8765)| 打开即用，免下载、免注册 |
+| 🚀 产品在线体验 | (http://121.40.244.132:8765)| 打开即用，免下载、免注册 |
 | 🏠 产品宣传主页 | [https://kaleidoscopic-choux-6d5fdd.netlify.app/](https://kaleidoscopic-choux-6d5fdd.netlify.app/) | 产品价值、核心功能与使用入口 |
 ## 作品用途
 「今天吃什么」要解决的是一个每天都在发生的微小难题：
