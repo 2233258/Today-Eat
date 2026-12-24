@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Foodmate 小暖 · 今天吃什么，交给小暖就好</title>
+<style>
+  :root{
+    --bg:#fdf8f1; --card:#ffffff; --brand:#e07a3f; --brand2:#f0a868;
+    --soft:#fbe9d9; --ink:#3d3229; --muted:#8a7d6f; --line:#eee2d4;
+    --green:#3d7a4e; --green-soft:#eaf5ed; --red:#c0453b;
+    --shadow:0 10px 30px rgba(120,80,40,.07);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.7;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .muted{color:var(--muted)}
+
+  /* 顶部导航 */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(253,248,241,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px}
+  .logo .mark{width:34px;height:34px;border-radius:11px;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-size:19px;box-shadow:0 4px 12px rgba(224,122,63,.28)}
+  .logo small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.5px;line-height:1}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:13px 26px;
+    transition:transform .18s,box-shadow .18s,background .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(224,122,63,.3)}
+  .btn-primary:hover{background:#d56d32}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn-sm{padding:9px 18px;font-size:13px}
+  .nav .btn{white-space:nowrap}
+
+  /* 首屏 */
+  .hero{padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-120px;
+    background:radial-gradient(circle,rgba(240,168,104,.22),transparent 70%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:#b85d26;
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+  .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.22;margin:20px 0 16px;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .lead{font-size:18px;color:var(--muted);max-width:460px;margin:0 0 28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .hero-pts{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px;color:var(--muted)}
+  .hero-pts span::before{content:"✓";color:var(--green);font-weight:800;margin-right:6px}
+
+  /* 手机界面示意 */
+  .phone-stage{display:flex;justify-content:center;position:relative}
+  .phone{width:290px;background:var(--card);border-radius:30px;padding:14px;
+    box-shadow:0 24px 60px rgba(120,80,40,.14);border:1px solid var(--line);position:relative}
+  .phone-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 6px 12px}
+  .phone-top b{color:var(--ink);font-size:13px}
+  .ph-box{border-radius:14px;padding:13px 14px;margin-bottom:10px;background:var(--bg)}
+  .ph-hello{font-size:15px;font-weight:800;margin-bottom:4px}
+  .ph-sub{font-size:11.5px;color:var(--muted)}
+  .ph-weather{background:var(--green-soft);border:1px solid #cfe6d3;display:flex;align-items:center;
+    justify-content:space-between;font-size:12px;color:var(--green);font-weight:700}
+  .ph-day{background:#fff;border:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .ph-day .tag{background:var(--soft);color:#b85d26;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px}
+  .ph-day .dish{font-size:12.5px;font-weight:700}
+  .ph-day .desc{font-size:10.5px;color:var(--muted)}
+  .ph-dots{display:flex;justify-content:center;gap:5px;margin-top:8px}
+  .ph-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+  .ph-dots i:first-child{background:var(--brand)}
+  .ph-note{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:8px 12px;font-size:12px;font-weight:700;box-shadow:var(--shadow);white-space:nowrap}
+  .ph-note.a{left:-42px;top:96px;color:var(--green)}
+  .ph-note.b{right:-40px;bottom:74px;color:var(--red)}
+
+  /* 通用区块 */
+  section.block{padding:64px 0}
+  .eyebrow{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:1px;margin-bottom:8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3;margin:0 0 12px}
+  .sec-head p{color:var(--muted);margin:0;font-size:16px}
+
+  /* 价值 */
+  .value-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+  .stat{background:var(--bg);border-radius:var(--radius);padding:24px 22px;border:1px solid var(--line)}
+  .stat .num{font-size:32px;font-weight:800;color:var(--brand);line-height:1.2}
+  .stat .txt{font-size:14px;color:var(--muted);margin-top:6px}
+  .stat cite{display:block;font-size:11px;color:#aca092;font-style:normal;margin-top:8px;line-height:1.5}
+  .promises{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .promise{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--green-soft)}
+  .promise .ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:18px}
+  .promise h3{margin:0 0 3px;font-size:16px}
+  .promise p{margin:0;font-size:13.5px;color:#55705c}
+
+  /* 功能 */
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 18px;box-shadow:var(--shadow);transition:transform .2s}
+  .fcard:hover{transform:translateY(-4px)}
+  .fcard .emoji{font-size:26px;margin-bottom:12px;display:block}
+  .fcard h3{margin:0 0 8px;font-size:16px}
+  .fcard p{margin:0;font-size:13.5px;color:var(--muted)}
+  .fcard .step{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:1px}
+  .flow-line{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;
+    margin-top:30px;padding:16px 20px;background:var(--soft);border-radius:14px;font-size:14px;color:#9a5324;font-weight:700}
+  .flow-line span{white-space:nowrap}
+
+  /* 真实效果 */
+  .demo-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+  .demo-list{list-style:none;padding:0;margin:24px 0 0}
+  .demo-list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px}
+  .demo-list .n{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:800}
+  .demo-list b{display:block}
+  .demo-list span{font-size:13.5px;color:var(--muted)}
+  .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .screen{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:230px}
+  .screen .st{font-size:11px;font-weight:800;color:var(--brand);margin-bottom:10px;letter-spacing:.5px}
+  .screen .mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:11.5px}
+  .screen .mini b{display:block;font-size:12px;margin-bottom:2px}
+  .screen .mini span{color:var(--muted);font-size:10.5px}
+  .screen .mini.green{background:var(--green-soft);border-color:#cfe6d3;color:var(--green);font-weight:700}
+  .screen .mini.red{background:#fdeeed;border-color:#f3d2ce;color:var(--red);font-weight:700}
+  .tagrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .tagrow i{font-style:normal;font-size:10px;background:var(--soft);color:#a85a2a;border-radius:6px;padding:2px 6px}
+  .tagrow i.on{background:#fdeeed;color:var(--red)}
+
+  /* 上手与入口 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+  .step-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step-card .big{font-size:28px;font-weight:800;color:var(--brand2);line-height:1}
+  .step-card h3{margin:10px 0 6px;font-size:18px}
+  .step-card p{margin:0;color:var(--muted);font-size:14px}
+  .cta-box{background:linear-gradient(135deg,#e07a3f,#f0a868);border-radius:26px;padding:44px 36px;
+    text-align:center;color:#fff;box-shadow:0 16px 40px rgba(224,122,63,.28)}
+  .cta-box h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px)}
+  .cta-box p{margin:0 auto 24px;max-width:520px;opacity:.95;font-size:16px}
+  .cta-box .btn-primary{background:#fff;color:#c96328;box-shadow:0 8px 22px rgba(120,60,20,.18)}
+  .cta-box .btn-primary:hover{background:#fff8f0}
+  .url-line{margin-top:16px;font-size:13px;opacity:.9}
+  .url-line code{background:rgba(255,255,255,.2);padding:3px 10px;border-radius:8px;font-family:ui-monospace,monospace}
+
+  /* 设计说明 */
+  .design{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .dcard .ic{font-size:22px;margin-bottom:8px}
+  .dcard h3{font-size:16px;margin:0 0 6px}
+  .dcard p{font-size:13.5px;color:var(--muted);margin:0}
+
+  /* 页脚 */
+  footer{background:#3d3229;color:#e6d6c2;padding:44px 0 36px;font-size:13.5px}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+  .foot-grid h4{margin:0 0 10px;color:#fff;font-size:16px}
+  .foot-grid p{margin:0 0 8px;opacity:.85;max-width:520px}
+  .disclaimer{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:12px;opacity:.7;line-height:1.7}
+
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .hero{padding-bottom:40px}
+    .hero-grid,.demo{grid-template-columns:1fr;gap:34px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .stats,.promises,.steps,.design{grid-template-columns:1fr}
+    .screens{grid-template-columns:1fr 1fr}
+    .screen:last-child{grid-column:span 2}
+    .ph-note{display:none}
+  }
+  @media(max-width:520px){
+    .wrap{padding:0 16px}
+    .nav-in{padding:10px 16px}
+    .nav .btn-sm{padding:8px 14px;font-size:12px}
+    .hero{padding-top:40px}
+    .hero .lead{font-size:16px}
+    section.block{padding:48px 0}
+    .cards,.screens{grid-template-columns:1fr}
+    .screen:last-child{grid-column:auto}
+    .cta-box{padding:34px 20px}
+    .flow-line{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">
+      <span class="mark">暖</span>
+      <span>Foodmate 小暖<small>AI 饮食规划</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#why">为什么需要</a>
+      <a href="#features">能做什么</a>
+      <a href="#effect">用起来什么样</a>
+      <a href="#start">开始使用</a>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-app-btn>立即体验</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">🌿 顺时而食 · 一人一周专属食谱</span>
+      <h1>今天吃什么，<br><em>交给小暖就好</em></h1>
+      <p class="lead">填一次身体情况，小暖结合你所在城市的天气和当季食材，帮你把一周三餐安排明白，过敏和忌口自动避开。</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary" data-app-btn>免费开始使用 →</button>
+        <a class="btn btn-ghost" href="#features">先看看功能</a>
+      </div>
+      <div class="hero-pts">
+        <span>不用注册，填完就能用</span>
+        <span>过敏忌口自动避雷</span>
+        <span>换设备凭健康ID同步</span>
+      </div>
+    </div>
+
+    <div class="phone-stage" aria-label="产品界面示意">
+      <div class="phone">
+        <div class="phone-top"><span>9:41</span><b>Foodmate 小暖</b><span>●●●</span></div>
+        <div class="ph-box">
+          <div class="ph-hello">👋 你好呀，今天想吃点什么？</div>
+          <div class="ph-sub">这一周的搭配，我帮你定好了</div>
+        </div>
+        <div class="ph-box ph-weather">☀️ 厦门 22℃ · 霜降当季食材已同步</div>
+        <div class="ph-box ph-day"><span class="tag">周一</span><div><div class="dish">番茄牛腩 · 清炒时蔬</div><div class="desc">温润养胃，避开海鲜</div></div></div>
+        <div class="ph-box ph-day"><span class="tag">周二</span><div><div class="dish">山药排骨汤 · 杂粮饭</div><div class="desc">当季山药，好消化</div></div></div>
+        <div class="ph-box ph-day"><span class="tag">周三</span><div><div class="dish">香菇滑鸡 · 蒜蓉菠菜</div><div class="desc">清淡不油腻</div></div></div>
+        <div class="ph-dots"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="ph-note a">🌤 天气＋节气实时结合</div>
+      <div class="ph-note b">🛡 过敏菜自动避开</div>
+    </div>
+  </div>
+</header>
+
+<section class="block value-bg" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">为什么需要小暖</div>
+      <h2>不是不想吃得健康，是每天实在太难选</h2>
+      <p>点外卖只剩记录，没人帮你把身体状况、天气和当季食材一起考虑进去。</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">76.24%</div>
+        <div class="txt">年轻人存在不良饮食行为</div>
+        <cite>上海松江 3039 名年轻人调查</cite>
+      </div>
+      <div class="stat">
+        <div class="num">40.31%</div>
+        <div class="txt">经常不吃早餐</div>
+        <cite>同上调查，饮食不规律现象普遍</cite>
+      </div>
+      <div class="stat">
+        <div class="num">12.99% → 15.47%</div>
+        <div class="txt">18–44 岁高血压患病率 14 年持续上升</div>
+        <cite>《卫生研究》2009—2023 年中国十省调查</cite>
+      </div>
+    </div>
+    <div class="promises">
+      <div class="promise"><span class="ic">🍽️</span><div><h3>不用纠结吃什么</h3><p>结合健康情况和口味，直接给你配好每一餐。</p></div></div>
+      <div class="promise"><span class="ic">🛡️</span><div><h3>吃得放心</h3><p>过敏、慢性病忌口是硬规矩，推荐里绝不出现。</p></div></div>
+      <div class="promise"><span class="ic">🌿</span><div><h3>顺时而食</h3><p>跟着天气和节气换菜，吃当季、吃合适。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">五项核心功能</div>
+      <h2>从填档案到看周报，一次完整的选餐体验</h2>
+      <p>每一步都围绕「怎么吃得更好」设计，简单到不用学。</p>
+    </div>
+    <div class="cards">
+      <div class="fcard"><span class="step">01</span><span class="emoji">📋</span><h3>填身体档案</h3><p>性别、年龄、慢性病、过敏、忌口，花半分钟填一次，全站都记得。</p></div>
+      <div class="fcard"><span class="step">02</span><span class="emoji">🥗</span><h3>一周食谱</h3><p>按天气、节气和你的身体情况，配好一周三餐，锁定后不乱换。</p></div>
+      <div class="fcard"><span class="step">03</span><span class="emoji">✏️</span><h3>饮食记录</h3><p>用一句话记下吃了什么，帮你看看有没有漏餐、晚餐是不是太晚。</p></div>
+      <div class="fcard"><span class="step">04</span><span class="emoji">💬</span><h3>问小暖</h3><p>「熬夜长痘吃什么」「中午炸鸡晚上冰奶茶行不行」，随时聊、随时调。</p></div>
+      <div class="fcard"><span class="step">05</span><span class="emoji">📊</span><h3>健康周报</h3><p>回看这一周吃得怎么样，结合你的档案，给下周一句实在建议。</p></div>
+    </div>
+    <div class="flow-line">
+      <span>① 建档</span>→<span>② 感知天气节气</span>→<span>③ 安全过滤</span>→<span>④ 配一周餐</span>→<span>⑤ 记录复盘</span>
+      <span style="font-weight:500;color:#b5794d">　└ 档案一改，全站同步更新，不串味</span>
+    </div>
+  </div>
+</section>
+
+<section class="block demo-bg" id="effect">
+  <div class="wrap demo">
+    <div>
+      <div class="eyebrow">真实效果</div>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);line-height:1.3;margin:0 0 12px">不是给你一张菜单，<br>是陪你把每一餐过一遍</h2>
+      <p class="muted" style="margin:0">从建档、拿到一周食谱，到记一餐、看周报、随时问小暖，整套流程在手机上都跑得通。</p>
+      <ul class="demo-list">
+        <li><span class="n">1</span><div><b>档案里加了「海鲜过敏」</b><span>推荐立刻避开海鲜，已经配好的菜也会自动换掉，不用自己一条条挑。</span></div></li>
+        <li><span class="n">2</span><div><b>换城市、换节气，菜跟着变</b><span>实时查当地天气，配上当季食材，夏天清爽、冬天温润。</span></div></li>
+        <li><span class="n">3</span><div><b>记录与周报用同一把尺子</b><span>膳食分析和周报都按你的身体情况来评，前后说法一致，不打架。</span></div></li>
+      </ul>
+      <button type="button" class="btn btn-primary" data-app-btn style="margin-top:8px">自己上手试一遍 →</button>
+    </div>
+    <div class="screens" aria-label="三个界面效果示意">
+      <div class="screen">
+        <div class="st">① 身体档案</div>
+        <div class="mini"><b>基本与健康状况</b><span>性别 · 年龄 · 城市 · 慢性病</span></div>
+        <div class="mini"><b>过敏 / 不耐受</b><div class="tagrow"><i class="on">海鲜过敏</i><i>乳糖不耐</i><i>素食</i></div></div>
+        <div class="mini green"><b>已保存</b><span>全站自动避雷，换设备输健康ID即可恢复</span></div>
+      </div>
+      <div class="screen">
+        <div class="st">② 一周食谱</div>
+        <div class="mini green"><b>🌤 天气 × 节气</b><span>实时温度 + 当季食材已同步</span></div>
+        <div class="mini"><b>周一　番茄牛腩 + 时蔬</b><span>温润养胃 · 无海鲜</span></div>
+        <div class="mini"><b>周二　山药排骨汤</b><span>当季山药 · 好消化</span></div>
+        <div class="mini red"><b>🛡 避雷生效</b><span>含过敏原的菜已自动替换</span></div>
+      </div>
+      <div class="screen">
+        <div class="st">③ 记录与周报</div>
+        <div class="mini"><b>饮食记录</b><span>「午餐番茄鸡蛋面，配冰奶茶」</span></div>
+        <div class="mini"><b>这一餐怎么样</b><span>主食够了，冰饮偏凉，下一餐宜温热</span></div>
+        <div class="mini green"><b>本周小结</b><span>三餐更规律了，早餐别忘了补上</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">三步就能用起来</div>
+      <h2>不用注册，打开就能试</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="big">01</div><h3>填一次档案</h3><p>告诉小暖你的身体情况、过敏忌口和所在城市。</p></div>
+      <div class="step-card"><div class="big">02</div><h3>看一周食谱</h3><p>结合实时天气和当季食材，直接拿到配好的三餐。</p></div>
+      <div class="step-card"><div class="big">03</div><h3>记一餐，看周报</h3><p>记下吃了什么，或找小暖聊聊，越用越贴合你。</p></div>
+    </div>
+    <div class="cta-box">
+      <h2>现在就试试 Foodmate 小暖</h2>
+      <p>手机、电脑都能直接打开，填完档案立刻出食谱。换设备时输入健康ID，档案和记录一键同步。</p>
+      <button type="button" class="btn btn-primary" data-app-btn>立即打开小暖 →</button>
+      <div class="url-line">体验地址：<code id="appUrl">http://121.40.244.132:8765</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="block demo-bg" id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">我们的设计用心</div>
+      <h2>让页面本身，也像小暖一样好相处</h2>
+      <p>从布局、配色到操作，都按「一眼看懂、顺手好用」来打磨。</p>
+    </div>
+    <div class="design">
+      <div class="dcard"><div class="ic">🧭</div><h3>布局：一条线走到底</h3><p>按「为什么需要 → 能做什么 → 效果如何 → 马上试用」的顺序排，不绕弯、不堆信息；手机竖屏也能一屏看懂。</p></div>
+      <div class="dcard"><div class="ic">🎨</div><h3>视觉：暖色、留白、字够大</h3><p>用米白配暖橙呼应「小暖」，绿色标时令、红色标避雷，和产品里看到的颜色一致；字号放大、留白充足，长辈看着也不费劲。</p></div>
+      <div class="dcard"><div class="ic">👆</div><h3>体验：图多字少、一点就到</h3><p>逻辑交给图讲，话都换成大白话；首屏和页尾都能一键进入产品，打开即用，不用注册、不用等。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Foodmate 小暖</h4>
+        <p>顺时而食，科学搭配，帮年轻人把「好好吃饭」这件事真正落到每一餐。</p>
+        <p>第 5 小组课程项目 · 陈子涵、唐颖、李丽欣、林欣德</p>
+      </div>
+      <div>
+        <h4>开始使用</h4>
+        <p>体验地址：<a href="http://121.40.244.132:8765" target="_blank" rel="noopener" style="text-decoration:underline">http://121.40.244.132:8765</a></p>
+        <p>首次使用请填写身体档案；数据以健康ID保存，换设备可凭码恢复。</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      温馨提示：本工具基于公开权威膳食指南与营养资料提供食养参考，不能替代医生面诊或药物治疗。如有慢性病、过敏或特殊身体状况，请遵医嘱；出现严重不适请及时就医。你的档案与饮食记录仅用于生成个人化建议，请自行妥善保管健康ID。
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 同源部署时跳本服务根路径「/」，避免被 App 内嵌浏览器当成外链拦截成「复制链接」
+  var APP_URL = 'http://121.40.244.132:8765';
+  function isSameHost() {
+    return (location.protocol === 'http:' || location.protocol === 'https:')
+      && location.host === '121.40.244.132:8765';
+  }
+  function openApp() {
+    // 同源：当前窗口直接跳到产品封面，不新开窗口、不触发外链拦截
+    if (isSameHost()) {
+      window.location.href = '/';
+      return;
+    }
+    // 非同源（如本地预览）：仍尝试直接打开产品地址
+    var opened = null;
+    try { opened = window.open(APP_URL, '_blank'); } catch (e) {}
+    if (!opened) {
+      try { window.location.href = APP_URL; } catch (e2) {}
+    }
+  }
+  var enterBtns = document.querySelectorAll('[data-app-btn]');
+  for (var i = 0; i < enterBtns.length; i++) {
+    enterBtns[i].addEventListener('click', openApp);
+  }
+  var appUrl = document.getElementById('appUrl');
+  if (appUrl) appUrl.textContent = APP_URL;
+  var footLinks = document.querySelectorAll('footer a[href]');
+  for (var j = 0; j < footLinks.length; j++) {
+    if (footLinks[j].textContent.indexOf('http') === 0) footLinks[j].setAttribute('href', APP_URL);
+  }
+</script>
+</body>
+</html>

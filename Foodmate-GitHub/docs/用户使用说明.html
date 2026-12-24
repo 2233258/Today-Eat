@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodmate 小暖 · 用户使用说明</title>
+<style>
+:root{
+  --bg:#faf6f0; --card:#fff; --ink:#22302a; --muted:#6b7a70; --line:#e7dccd;
+  --brand:#d9713a; --brand-soft:#fff1e5; --green:#3f8f6b; --green-soft:#eef7f1; --amber:#b8902e;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.8;
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:980px;margin:0 auto;padding:34px 20px 66px;}
+.hero{background:linear-gradient(135deg,#fff7ee,#f1f8f2);border:1px solid var(--line);border-radius:20px;padding:28px 30px;}
+.hero .kicker{font-size:12px;letter-spacing:2px;color:var(--brand);font-weight:700;}
+.hero h1{margin:8px 0 6px;font-size:28px;}
+.hero p{margin:0;color:var(--muted);font-size:14px;}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;}
+.q b{display:block;color:var(--brand);font-size:13px;margin-bottom:2px;}
+.q span{font-size:12.5px;color:#3c4a42;}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;}
+.toc a{text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;}
+.toc a:hover{border-color:var(--brand);color:var(--brand);}
+h2.sec{font-size:20px;margin:34px 0 8px;padding-left:12px;border-left:5px solid var(--brand);}
+h3.sub{font-size:15px;margin:20px 0 6px;color:#33423a;}
+p{font-size:14px;margin:6px 0;}
+.lead{color:var(--muted);font-size:13.5px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0;}
+.steps{counter-reset:st;margin:8px 0 0;padding:0;list-style:none;}
+.steps li{position:relative;padding:6px 0 6px 36px;font-size:13.8px;border-bottom:1px dashed #f1e8dc;}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+b.btn{display:inline-block;background:#fff5ec;border:1px solid #f3d5bd;border-radius:6px;padding:0 6px;color:#a5521f;font-size:0.95em;}
+b.ui{color:#1f4d3a;}
+.note{background:#fff9f1;border:1px dashed #ecd7bd;border-radius:12px;padding:10px 14px;font-size:12.8px;color:#5a4a3a;margin:10px 0;}
+.note b{color:var(--brand);}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;margin:10px 0;}
+th{background:#f7efe4;text-align:left;padding:9px 12px;font-size:12px;color:#4a3a2c;border-bottom:1px solid var(--line);}
+td{padding:9px 12px;border-bottom:1px solid #f3ebe0;vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:12.5px;}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
+.flow i{color:var(--muted);font-style:normal;}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:8px 0;}
+.faq summary{cursor:pointer;font-weight:700;font-size:13.6px;}
+.faq p{font-size:13px;color:#3c4a42;margin:8px 0 4px;}
+.timeline{border-left:3px solid #e6d7c4;margin:12px 0 0 8px;padding-left:18px;}
+.tl{position:relative;margin-bottom:14px;}
+.tl::before{content:"";position:absolute;left:-25px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--brand);}
+.tl b{color:var(--brand);font-size:12.5px;margin-right:8px;}
+.tl span{font-size:13.4px;}
+.tl small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;}
+@media (max-width:720px){.quick{grid-template-columns:1fr;} table{display:block;overflow-x:auto;}}
+@media print{body{background:#fff;} .toc{display:none;} .card,.faq details{page-break-inside:avoid;} h2.sec{page-break-after:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">FOODMATE · 小暖 ｜ 汇报资料包 02</div>
+    <h1>用户使用说明</h1>
+    <p>从启动到生成一周食谱、记录复盘、换设备同步，按步骤照着点就能用。手机和电脑操作一致，标注了按钮名称的地方就是屏幕上能看到的字。</p>
+    <div class="quick">
+      <div class="q"><b>第一次用（约 3 分钟）</b><span>启动程序 → 点「开始干饭」→ 填档案 → 「今日推荐」生成一周食谱。</span></div>
+      <div class="q"><b>每天用（约 1 分钟）</b><span>「饮食记录」记四餐与时间、勾餐后感受 → 「保存并分析」看建议。</span></div>
+      <div class="q"><b>有疑问</b><span>「AI管家」直接问，或点「不太满意，聊聊」让小暖帮你调。</span></div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#s1">一、运行前准备</a>
+    <a href="#s2">二、首次进入与填档案</a>
+    <a href="#s3">三、页面地图与返回</a>
+    <a href="#s4">四、逐页操作</a>
+    <a href="#s5">五、换设备与数据同步</a>
+    <a href="#s6">六、常见问题</a>
+    <a href="#s7">七、5 分钟演示动线</a>
+    <a href="#s8">八、注意事项</a>
+  </nav>
+
+  <h2 class="sec" id="s1">一、运行前准备</h2>
+  <div class="card">
+    <h3 class="sub">1. 需要准备什么</h3>
+    <ul style="font-size:13.6px;margin:4px 0 0;padding-left:20px;">
+      <li>一台能上网的电脑（Windows / Mac 均可），已安装 Python 3；</li>
+      <li>程序文件夹里有：<b>web_app.py</b>、<b>recipe_bot.py</b>、<b>index.html</b>、<b>key.txt</b>（百炼 API Key，已配好则不用管）；</li>
+      <li>一个现代浏览器（Chrome / Edge / Safari 都可以）。</li>
+    </ul>
+    <h3 class="sub">2. 启动程序</h3>
+    <ol class="steps">
+      <li><b>PyCharm 方式：</b>打开项目文件夹，在 <b>web_app.py</b> 上右键 → <b>Run 'web_app'</b>。</li>
+      <li><b>命令行方式：</b>在程序文件夹打开终端，输入 <b>python web_app.py</b> 回车。</li>
+      <li>控制台出现「Foodmate · AI 暖心饮食规划师（网页版）已启动」，并列出两个地址：<br>
+        「【电脑访问】http://127.0.0.1:8765」和「【手机访问】http://192.168.x.x:8765」。浏览器会自动打开电脑地址。</li>
+      <li>如果 8765 被占用，程序会自动顺延到 8766、8767……<b>以控制台打印的地址为准</b>。</li>
+      <li>要停止程序：在控制台按 <b>Ctrl + C</b>（关闭窗口也可以）。</li>
+    </ol>
+    <div class="note"><b>手机访问：</b>手机和电脑连同一个 WiFi，用手机浏览器打开控制台显示的「手机访问」地址即可。打不开时先检查电脑防火墙是否允许 Python 访问网络。</div>
+  </div>
+
+  <h2 class="sec" id="s2">二、首次进入：填一份档案（约 1 分钟）</h2>
+  <div class="card">
+    <div class="flow"><span>① 点「开始干饭」</span><i>→</i><span>② 填档案</span><i>→</i><span>③ 点「保存，下一步」</span><i>→</i><span>④ 进入首页</span></div>
+    <ol class="steps">
+      <li>打开页面是 Foodmate 开幕页，点击 <b class="btn">开始干饭</b>。</li>
+      <li>进入档案页，按四块填写：
+        <table>
+          <thead><tr><th style="width:20%">区块</th><th>怎么填</th></tr></thead>
+          <tbody>
+            <tr><td><b>基本信息</b>（必填）</td><td>年龄填数字（0–120）；性别点选「女 / 男」；<b>所在城市手动输入</b>（如 福州、北京、上海）。填完稍等 1–2 秒，城市框下方会联网显示实时天气，看到「🌤 已连上网络 · 北京 当前 xx℃ …」就说明联网成功。</td></tr>
+            <tr><td><b>慢性病 / 健康状况</b>（可多选）</td><td>高血压、糖尿病、痛风、胃炎等 18 项；没有就点「都没有」。选中的项目会进入硬性避雷。</td></tr>
+            <tr><td><b>长期饮食偏好</b>（可多选）</td><td>只有「素食」「减脂」两项；经期、熬夜、饮酒等短期状态在每次生成前单独勾选，不用写在这里。</td></tr>
+            <tr><td><b>过敏 / 不耐受</b>（可多选）</td><td>海鲜、甲壳类、坚果、花生、牛奶蛋白、鸡蛋、乳糖不耐、麸质、大豆、酒精、芒果、菠萝，共 12 项。</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li>点底部 <b class="btn">保存，下一步</b>。没填年龄或没选性别时，会提示「请填写年龄并选择性别」，补上即可。</li>
+      <li>保存后自动进入<b>首页</b>，系统生成一个<b>健康 ID</b>（形如 TCM-XXXX-XXXX），显示在页面顶部/侧栏，点「复制」可保存备用。</li>
+    </ol>
+    <div class="note"><b>没有定位按钮是正常的：</b>城市改为手动填写，不需要授权定位；只要设备能上网，天气就会实时联网获取。</div>
+  </div>
+
+  <h2 class="sec" id="s3">三、页面地图：6 个界面与「返回」</h2>
+  <p class="lead">每个界面左上角都有一个 <b class="btn">← 返回</b> 按钮，点它回到你刚才来的那个界面；没有上一页时回到首页（首页的返回回到「我的档案」）。</p>
+  <table>
+    <thead><tr><th style="width:17%">界面</th><th style="width:20%">从哪里进</th><th>主要功能</th><th style="width:18%">返回按钮</th></tr></thead>
+    <tbody>
+      <tr><td><b>首页</b></td><td>填完档案自动进入；点左上角面包屑「首页」</td><td>实时天气、今日小贴士、本周概览、三个入口卡片、使用说明与免责声明、我的档案入口</td><td>← 返回我的档案</td></tr>
+      <tr><td><b>我的档案</b></td><td>侧栏「⚙️ 我的档案」／首页「我的档案 → 修改」</td><td>修改年龄性别城市、慢病、偏好、过敏；查看/复制健康 ID</td><td>← 返回首页（有上一页时回上一页）</td></tr>
+      <tr><td><b>今日推荐</b></td><td>侧栏「🍽️ 今日推荐」／首页「开始规划 →」</td><td>节气时令卡、一周 7 天食谱、当季菜同步、折叠/拖拽、避雷、重新生成</td><td>← 返回</td></tr>
+      <tr><td><b>AI管家</b></td><td>侧栏「💬 AI管家」／首页「去聊聊 →」</td><td>知识库问答、富文本回答、整周卡片、对话式重新生成</td><td>← 返回</td></tr>
+      <tr><td><b>饮食记录</b></td><td>侧栏「📖 饮食记录」／首页「去记录 →」</td><td>记四餐内容、时间、餐后感受；按档案（慢病/过敏）分析；历史记录</td><td>← 返回</td></tr>
+      <tr><td><b>健康周报</b></td><td>侧栏「📊 健康周报」／顶部「📅 健康周报」</td><td>本周饮食记录 + 本周小结、下载周报文件</td><td>← 返回</td></tr>
+    </tbody>
+  </table>
+  <p class="lead" style="margin-top:10px">顶栏右上角 <b class="btn">☰ 收起菜单</b> 可以把左侧菜单栏收起、让版面更清爽；再点「☰ 展开菜单」恢复，选择会自动记住。</p>
+
+  <h2 class="sec" id="s4">四、逐页操作详解</h2>
+
+  <h3 class="sub">4.1 首页：快速看一眼</h3>
+  <div class="card">
+    <ul style="font-size:13.6px;margin:4px 0 0;padding-left:20px;">
+      <li><b>实时天气</b>：按你档案里的城市联网获取；没取到时显示「天气暂未取到，不影响食谱生成」。</li>
+      <li><b>今日小贴士 / 本周概览</b>：小贴士每天一句；概览显示已记录几餐、连续打卡几天。</li>
+      <li><b>三个入口卡片</b>：① 今日推荐「开始规划 →」；② AI管家「去聊聊 →」；③ 饮食记录「去记录 →」。</li>
+      <li><b>📌 使用说明与免责声明</b>：点开可看回答依据、参考范围、紧急就医提示和数据说明。</li>
+    </ul>
+  </div>
+
+  <h3 class="sub">4.2 今日推荐：生成你的一周食谱（核心）</h3>
+  <div class="card">
+    <p style="font-size:13.2px;color:var(--muted);margin-top:0;">打开后先出「节气时令 · 天气同步」卡片，再确认短暂状态，最后生成 7 天食谱。</p>
+    <ol class="steps">
+      <li><b>看节气时令卡：</b>顶部显示当前节气与季节（如「🌿 冬至 · 冬季」）、气候标签（寒冷 / 潮湿 / 炎热 / 干燥等）、食养重点；下方是<b>当季食材、应季水果、时令蛋白、推荐做法</b>。想核实可展开「📚 权威依据与出处（点击展开）」看 5 条来源链接。</li>
+      <li><b>确认短暂状态：</b>弹出「生成前，先跟小暖确认一下」，勾选此刻状态（经期、饮酒、久坐办公、熬夜、失眠、感冒发烧、腹泻/肠胃不适、当天剧烈运动、加班/出差外食、孕期/哺乳期、术后恢复、情绪压力大/没胃口、作息紊乱）。<b>只影响本次推荐</b>，不写进长期档案；没有就空着。女士会多一句经期提示。</li>
+      <li>点 <b class="btn">按这个生成一周食谱</b> 等待约几秒；不想生成点「取消」。生成后卡片里出现「🍲 本周已同步进菜谱的当季菜」清单。</li>
+      <li><b>看一周卡片：</b>7 天，每天按 早餐 → 午餐 → 晚餐 → 加餐 横排四格（手机自动排成 2×2），餐名在上、内容在下；带「【冬至时令】」等标注的菜就是当季同步进去的。</li>
+      <li><b>📅 按日折叠：</b>点一下，7 天都收起只剩「第X天 · 日期 周X」标题；点某天标题可单独展开；按钮变成「📋 展开全部」再点恢复。</li>
+      <li><b>✏️ 编辑顺序：</b>进入编辑后，每天出现 ⠿ 拖动手柄和 ↑ ↓ 按钮，<b>把某天拖到另一天（或点 ↑↓）即可对调两天的菜品</b>，日期顺序不变；点「↩️ 恢复默认」还原；点「✅ 完成编辑」退出。</li>
+      <li><b>右侧信息栏：</b>「明确避雷」按档案列出禁忌；「每日量化目标」是盐油糖、蔬果、饮水等定量；「近期提醒」结合天气、节气、短暂状态与最近打卡生成。</li>
+      <li><b>底部三个按钮：</b>
+        <div class="flow" style="margin-top:6px;">
+          <span>✅ 满意，去记录 → 跳到饮食记录</span>
+          <span>💬 不太满意，聊聊 → 跳到 AI管家</span>
+          <span>🔄 重新生成 → 重新确认状态并覆盖本周食谱</span>
+        </div>
+      </li>
+    </ol>
+    <div class="note"><b>一周锁定：</b>同一周内再次打开推荐页会直接显示已生成的一周食谱，不会每天自动换。想换口味时，点 <b class="btn">🔄 重新生成</b>，在弹窗确认后会<b>顺延到下一套周主题</b>，覆盖本周食谱并重新计算 7 天有效期，确保每次点都能看到新菜单。</div>
+  </div>
+
+  <h3 class="sub">4.3 AI管家：随时问小暖</h3>
+  <div class="card">
+    <ol class="steps">
+      <li>在输入框输入问题，点右侧纸飞机发送；也可以点下方快捷标签，例如「这周吃什么」「长痘是不是因为胃寒」「我有高血压，帮我安排第2周的食谱」「这份食谱不太满意，重新生成」。</li>
+      <li><b>回答形式：</b>富文本分段呈现，重点加粗；问到食谱时会附<b>整周 7 天卡片</b>，卡片上方有日期条，点不同日期切换查看，每天列出早 / 午 / 晚 / 加餐。</li>
+      <li><b>在对话里改食谱：</b>直接说「我最近长痘、吃得油腻，想清淡饮食，帮我重新生成这周食谱」——小暖不会马上覆盖，而是先记下诉求（如「清淡少油、降火清润」）并追问「还有别的想调整吗？」。<br>
+        · 继续补充忌口、聚餐等，小暖会一起记下；<br>
+        · 回 <b class="btn">就按这个生成</b> → 按诉求重配、覆盖本周食谱，并自动跳回推荐页；<br>
+        · 回「取消」→ 保持原食谱不变。</li>
+      <li>点右上角 <b class="btn">重新开始</b> 可清空当前对话重新聊；点 📷 可跳到打卡页。</li>
+      <li>页面底部始终有提示：回答为食养参考，不替代医生面诊。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub">4.4 饮食记录：记录今天吃了什么</h3>
+  <div class="card">
+    <ol class="steps">
+      <li><b>选日期：</b>默认今天，可改历史日期；点「回到今天」快速返回。</li>
+      <li><b>逐餐填写：</b>早餐 / 午餐 / 晚餐 / 加餐四行，每行有：
+        <ul style="margin:4px 0;padding-left:18px;font-size:13.2px;">
+          <li><b>时间</b>：点时间框选择实际用餐时间（如 08:10、12:30、22:40）；</li>
+          <li><b>吃了什么</b>：文字描述，如「番茄鸡蛋面，配一杯冰奶茶」；没吃就留空；<b>不一定要在推荐食谱里</b>，按实际填；</li>
+          <li><b>餐后感受</b>（可多选）：吃撑了、吃太急胃不适、感觉上火、辛辣流鼻涕、反酸烧心、犯困、没吃饱、清爽舒服。</li>
+        </ul>
+      </li>
+      <li>点 <b class="btn">💾 保存并分析</b>，下方依次出现：
+        <table>
+          <thead><tr><th style="width:26%">分析块</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>时间与规律提醒</b></td><td>按《中国居民膳食指南(2022)》三餐时段逐餐判断：早餐建议 6:30–8:30（晚于 9:30 提醒）、午餐 11:30–13:30（晚于 14:00）、晚餐 18:00–20:00（晚于 20:30）、加餐建议白天（晚于 21:00）。过晚会用委婉话术，如「下次试着早点起床，早点把早餐吃上，按时吃饭」「晚餐今天略晚了一些～下次尽量早点吃晚饭」，并会补一句整体作息鼓励。同时识别漏餐、暴饮暴食、蔬果不足。</td></tr>
+            <tr><td><b>营养定性画像</b></td><td>7 个维度：谷薯主食、优质蛋白、蔬菜、水果、奶豆坚果、高油高糖、加工高盐，分别给「到位 / 偏少 / 偏多」和一句说明。<b>按食物种类定性，不编造精确卡路里</b>。</td></tr>
+            <tr><td><b>餐后感受建议</b></td><td>针对你勾选的感受逐条给温和建议，如「吃撑啦～下次换小半碗、七八分饱就停」。</td></tr>
+            <tr><td><b>年轻人常吃食物建议</b></td><td>识别到奶茶、烧烤、泡面、蛋糕、炸鸡油炸、外卖、夜宵时，给可执行的改良吃法（不批评、不否定）。</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><b>最近记录</b>：页面下方按日期列出历史打卡，可回看或点日期回到那天修改。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub">4.5 健康周报：汇总与下载</h3>
+  <div class="card">
+    <ol class="steps">
+      <li>从侧栏「📊 健康周报」或顶部「📅 健康周报」进入，页面列出最近 7 天的饮食记录，并给出<b>本周小结</b>（本周营养摄入画像、漏餐/用餐偏晚提醒、温和建议与下周一个小目标），和「饮食记录」页的当日小结同源。</li>
+      <li>点 <b class="btn">⬇️ 下载周报</b>，浏览器会下载一个文本文件，里面同样包含本周饮食记录与本周小结，文件名形如 <b>Foodmate周报_TCM-XXXX-XXXX.txt</b>，可交作业、存档或打印。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub">4.6 我的档案与健康 ID</h3>
+  <div class="card">
+    <ol class="steps">
+      <li><b>修改档案：</b>侧栏「⚙️ 我的档案」，改完点底部的保存（保存并返回首页）。改城市后天气会跟着更新；改慢病或过敏后，下次重新生成食谱会按新避雷执行。</li>
+      <li><b>健康 ID：</b>顶部条显示「当前健康ID：TCM-XXXX-XXXX」，点 <b class="btn">复制</b> 保存。它是你所有数据的钥匙。</li>
+      <li><b>自动保存：</b>档案、饮食记录、周食谱、对话都会在改动后自动同步到服务器，切到后台或关闭页面时也会补存一次，不用手动备份。</li>
+      <li><b>切换账号 / 恢复：</b>点 <b class="btn">切换账号</b>，输入健康 ID 点「恢复」，会立刻清空旧账号的本地数据、加载对应账号并跳到首页；点「生成新编码」则新建一位用户并进入首页。旧账号数据不会被串到新账号里。</li>
+      <li><b>离线备份：</b>在账号弹窗展开「离线备份：导出 / 导入」，「生成备份数据」后复制保存；换环境时粘贴进去点「导入并恢复」。</li>
+    </ol>
+  </div>
+
+  <h2 class="sec" id="s5">五、换设备 / 多设备同步</h2>
+  <div class="card">
+    <p>档案、一周食谱、打卡记录、对话都按健康 ID 保存在运行程序的那台电脑的 <b>userdata</b> 文件夹里（每位用户一个 JSON 文件）。</p>
+    <ol class="steps">
+      <li>在电脑上点顶部「复制」，把健康 ID 发到手机（微信文件传输助手等）。</li>
+      <li>手机连同一个 WiFi，打开控制台的「手机访问」地址。</li>
+      <li>若手机上是新用户，点顶部「切换账号」→ 粘贴健康 ID → 点「恢复」，数据会自动拉回来。</li>
+      <li>之后在手机上的修改会同步回电脑；在电脑上打开也会看到最新内容（刷新页面即可）。</li>
+      <li>部署到云服务器后，换成公网地址访问，其余操作完全一样。</li>
+    </ol>
+    <div class="note"><b>注意：</b>不要把 <b>userdata</b> 文件夹删掉或搬走，否则历史档案和记录会丢失；换电脑时把整个程序文件夹（含 userdata）一起拷过去最稳妥。</div>
+  </div>
+
+  <h2 class="sec" id="s6">六、常见问题（FAQ）</h2>
+  <div class="faq">
+    <details open><summary>1. 打开页面一直空白或转圈？</summary><p>先确认控制台里程序还在运行（没有报错退出），再刷新页面；如果改过文件，重启 <b>web_app.py</b> 后按 Ctrl+F5 强制刷新。仍然不行就看控制台最后几行报错。</p></details>
+    <details><summary>2. 天气显示「暂未取到」？</summary><p>天气走 Open-Meteo 联网接口，需要电脑能上外网；偶尔首次请求会慢 2–5 秒。城市名写常用中文名（福州、北京、上海、广州）识别率最高，不要写「福州市鼓楼区」这类详细地址。取不到不影响食谱生成。</p></details>
+    <details><summary>3. 控制台地址不是 8765？</summary><p>端口被占用时会自动顺延到 8766、8767……以控制台打印的「【电脑访问】」地址为准，手机地址同理。</p></details>
+    <details><summary>4. 为什么没有「定位」按钮？</summary><p>按要求去掉了浏览器定位（非 HTTPS 或未授权时容易失效），改为手动填城市；实时天气仍然联网获取，档案页填完城市就会显示天气预览。</p></details>
+    <details><summary>5. 点了「重新生成」，为什么还是同一份？</summary><p>确认流程是：点「🔄 重新生成」→ 弹窗确认短暂状态 → 点「按这个生成一周食谱」。此时会顺延到下一套周主题（例如从第 1 周换到第 2 周），覆盖本周食谱并重算 7 天有效期；若只点了取消，食谱保持不变。在 AI 管家里说「重新生成」则会按你说的清淡、降火等诉求去改。</p></details>
+    <details><summary>6. 营养分析为什么没有具体卡路里？</summary><p>你记录的是「吃了什么」，没有称重份量，硬算热量会给假精确的数字。所以按食物种类做定性画像（到位/偏少/偏多），并说明「想更准可顺手记份量」。</p></details>
+    <details><summary>7. 手机打不开「手机访问」地址？</summary><p>确认手机和电脑连的是同一个 WiFi；电脑防火墙允许 Python 通过（Windows 首次运行会弹窗，点「允许访问」）；公司/校园网可能禁止设备互访，可换手机热点再试。</p></details>
+    <details><summary>8. 打卡记录会覆盖推荐食谱吗？</summary><p>不会。打卡是独立记录，按日期保存；推荐页的一周食谱单独存放，两者互不覆盖。</p></details>
+    <details><summary>9. 换了城市 / 改了慢病，食谱会自动变吗？</summary><p>不会自动覆盖已锁定的一周食谱；天气和节气卡会按新城市实时更新，要按新档案重配请点「🔄 重新生成」或在 AI 管家说「重新生成」。</p></details>
+    <details><summary>10. 这些建议能当医嘱吗？</summary><p>不能。所有内容为食养参考，不替代医生面诊和治疗；孕期、哺乳期、慢病服药、术后人群请先咨询医生或营养师；出现呕血、黑便、剧烈腹痛、持续高热请立即就医。</p></details>
+    <details><summary>11. 别人用我的电脑会看到我的数据吗？</summary><p>不会自动看到。数据按健康 ID 隔离，对方点「切换账号」生成新编码就是一份全新的数据；你回来时输入自己的健康 ID 即可恢复。</p></details>
+    <details><summary>12. 演示前想清空测试数据？</summary><p>关闭程序后删除 <b>userdata</b> 文件夹里对应的 TCM-XXXX-XXXX.json（或全部删除），重新打开就是干净状态；也可以在页面点「切换账号 → 生成新编码」。</p></details>
+  </div>
+
+  <h2 class="sec" id="s7">七、上台演示 5 分钟动线（照着做）</h2>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl"><b>0:00–0:20</b><span>打开页面 → 点「开始干饭」，一句话介绍：这是把节气、天气和你的身体档案变成一周食谱的 AI 饮食规划师。</span></div>
+      <div class="tl"><b>0:20–1:00</b><span>填档案：年龄 28、女、城市填「北京」，等城市下方出现实时天气；勾「糖尿病」和「海鲜过敏」演示硬避雷；点「保存，下一步」。</span><small>看点：手动城市 → 联网天气预览；健康 ID 自动生成。</small></div>
+      <div class="tl"><b>1:00–1:40</b><span>首页看实时天气 → 进「今日推荐」→ 展示节气时令卡（节气、气候标签、当季食材、5 条权威出处）→ 弹窗勾「熬夜」→ 点「按这个生成一周食谱」。</span><small>看点：生成前先确认短暂状态。</small></div>
+      <div class="tl"><b>1:40–2:40</b><span>展示 7 天卡片（早/午/晚/加餐横排、带【冬至时令】标注）；点「按日折叠」收起再展开一天；点「编辑顺序」拖拽对调两天；展开「本周已同步进菜谱的当季菜」和权威依据。</span><small>看点：当季菜真的进了菜谱；一周锁定。</small></div>
+      <div class="tl"><b>2:40–3:40</b><span>进「饮食记录」，填：早餐 10:40 油条豆浆、午餐 15:20 炸鸡可乐、晚餐 22:40 烧烤、加餐 23:30 奶茶蛋糕；勾「吃撑了」「感觉上火」；点「保存并分析」。</span><small>看点：逐餐委婉话术（早点起床、按时吃饭、早点吃晚饭）+ 营养画像 + 年轻食物改良建议。</small></div>
+      <div class="tl"><b>3:40–4:30</b><span>进「AI管家」问「这周吃什么」→ 展示富文本 + 整周卡片；再说「想清淡点，帮我重新生成这周食谱」→ 小暖追问 → 回「就按这个生成」→ 自动跳回推荐页看到已覆盖并标注个性化调整。</span><small>看点：RAG 问答 + 对话式重配。</small></div>
+      <div class="tl"><b>4:30–5:00</b><span>进「健康周报」点下载；最后打开首页免责声明收尾：食养参考，不替代医生面诊。</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec" id="s8">八、注意事项</h2>
+  <div class="card">
+    <ul style="font-size:13.5px;margin:2px 0 0;padding-left:20px;">
+      <li>首次运行需联网获取天气与调用 AI；离线时页面和已有食谱仍可看，但生成与问答会失败并提示错误。</li>
+      <li><b>key.txt</b> 是你的模型密钥，不要发给别人或上传到公开仓库；页面和汇报里也不展示。</li>
+      <li>演示或测试完成后，建议在页面用「切换账号 → 生成新编码」或清理 userdata 中的测试用户，保持干净。</li>
+      <li>所有推荐与饮食分析均为食养参考，不构成医疗诊断；如有疾病或不适，请以医生意见为准。</li>
+    </ul>
+  </div>
+
+  <p class="foot">Foodmate 小暖 · AI 暖心饮食规划师 ｜ 使用说明与当前产品界面一致（2026-12）</p>
+</div>
+</body>
+</html>
